@@ -317,7 +317,8 @@ async function main() {
       const depth = route.split('/').filter(Boolean).length;
       const root = '../'.repeat(depth);
       const r = build({ slice: items.slice((p - 1) * PER_PAGE, p * PER_PAGE), p, pages, root, sfx: p > 1 ? ` (${p}페이지)` : '', pg: pager(root, base, p, pages) });
-      await write(route, page({ depth, route, ...r }), r.lastmod, !r.noindex);
+      // feed/2/, feed/3/ ... stay crawlable (linked by the pager) but are left out of the sitemap
+      await write(route, page({ depth, route, ...r }), r.lastmod, !r.noindex && !(base === 'feed' && p > 1));
     }
   }
 

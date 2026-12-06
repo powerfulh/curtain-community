@@ -2,7 +2,7 @@ name: build-site
 
 on:
   schedule:
-    - cron: '0 21 * * *'   # 매일 06:00 KST
+    - cron: '5 21 * * *'   # 매일 06:05 KST, 정각은 부하가 크다는 썰이 있다
   workflow_dispatch:
   push:
     branches: [main]
